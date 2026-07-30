@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: file: http: https:; img-src 'self' data: blob: file: http: https:;">
+  <title>Resource Profiler</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Resource Profiler</h1>
+        <p>Read-only snapshots of runtime assets, refCounts, and release diffs.</p>
+      </div>
+      <div id="status" class="status">Idle</div>
+    </header>
+
+    <section class="connection">
+      <div class="connection-main">
+        <label for="urlInput">Web URL</label>
+        <input id="urlInput" type="text" spellcheck="false" value="http://localhost:7456/">
+        <button id="openBtn" class="primary">Open</button>
+        <button id="refreshBtn">Refresh</button>
+        <button id="snapshotABtn">Snapshot A</button>
+        <button id="snapshotBBtn">Snapshot B</button>
+        <button id="compareBtn">Compare</button>
+      </div>
+      <div class="connection-actions">
+        <button id="pauseGameBtn">Pause</button>
+        <button id="resumeGameBtn">Resume</button>
+        <button id="diagnoseBtn">Diagnose</button>
+        <button id="reloadGameBtn">Reload</button>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel data-panel">
+        <div id="summary" class="summary-grid"></div>
+
+        <div class="filters">
+          <div class="tabs">
+            <button class="tab active" data-view="current">Current</button>
+            <button class="tab" data-view="snapshotA">A</button>
+            <button class="tab" data-view="snapshotB">B</button>
+            <button class="tab" data-view="diff">Diff</button>
+          </div>
+          <input id="searchInput" type="text" placeholder="Search name, path, prefab refs..." spellcheck="false">
+          <select id="typeFilter">
+            <option value="">All types</option>
+          </select>
+          <select id="refFilter">
+            <option value="">All refs</option>
+            <option value="positive">ref &gt; 0</option>
+            <option value="zero">ref = 0</option>
+            <option value="changed">changed only</option>
+          </select>
+          <button id="checkImageBtn" class="filter-toggle">Check Image</button>
+        </div>
+
+        <div id="diffSummary" class="diff-summary"></div>
+
+        <div id="dataBody" class="data-body">
+          <div class="table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-sort="state">State</th>
+                    <th data-sort="refCount">Ref</th>
+                    <th data-sort="delta">Delta</th>
+                    <th data-sort="type">Type</th>
+                    <th data-sort="name">Name / Path</th>
+                    <th data-sort="prefabRefsText">Prefab refs</th>
+                    <th data-sort="memoryBytes">Memory</th>
+                  </tr>
+                </thead>
+                <tbody id="assetRows">
+                  <tr>
+                    <td colspan="7" class="empty">Open a Web preview/build, then take a snapshot.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="rowCount" class="row-count">0 rows</div>
+          </div>
+
+          <div id="logSplitter" class="log-splitter" title="Drag to resize logs"></div>
+
+          <div class="log-panel">
+            <div class="log-head">
+              <span>Logs</span>
+              <div class="log-actions">
+                <button id="copyLogBtn">Copy</button>
+                <button id="clearLogBtn">Clear</button>
+              </div>
+            </div>
+            <pre id="logOutput" class="log-output"></pre>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel game-panel">
+        <div class="game-head">
+          <div class="game-title">Game Runtime</div>
+          <div class="device-controls">
+            <label for="deviceWidth">Device</label>
+            <input id="deviceWidth" class="device-input" type="number" min="1" step="1">
+            <span>x</span>
+            <input id="deviceHeight" class="device-input" type="number" min="1" step="1">
+            <button id="swapDeviceBtn">Swap</button>
+            <button id="projectSizeBtn">Project</button>
+            <label for="fitModeSelect">Fit</label>
+            <select id="fitModeSelect" class="fit-mode-select" title="Scale the preview visually without changing the runtime device size.">
+              <option value="view">View</option>
+              <option value="width">Width</option>
+              <option value="none">100%</option>
+            </select>
+          </div>
+        </div>
+        <div id="gameStage" class="game-stage">
+          <div id="deviceShell" class="device-shell">
+            <div id="deviceFrame" class="device-frame">
+              <iframe id="gameView" allow="autoplay; fullscreen; clipboard-read; clipboard-write"></iframe>
+            </div>
+          </div>
+        </div>
+        <div id="gameHint" class="game-hint">Device: -</div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

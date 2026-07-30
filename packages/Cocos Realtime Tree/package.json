@@ -1,0 +1,12 @@
+{
+  "name": "cocos_realtime_tree",
+  "version": "0.1.0",
+  "description": "Custom realtime node tree viewer for Cocos Creator web preview/builds.",
+  "author": "Codex",
+  "main": "main.js",
+  "main-menu": {
+    "i18n:MAIN_MENU.package.title/Cocos Realtime Tree": {
+      "message": "cocos_realtime_tree:open"
+    }
+  }
+}

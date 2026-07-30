@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #111318;
+  color: #e8edf2;
+  font: 14px/1.5 "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.page {
+  padding: 20px;
+}
+
+.hero {
+  margin-bottom: 16px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.hero p {
+  margin: 0;
+  color: #95a0ad;
+}
+
+.panel {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #262b33;
+  border-radius: 12px;
+  background: #171b22;
+}
+
+.row,
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 6px;
+  color: #a9b4c0;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #303844;
+  border-radius: 8px;
+  background: #0f1318;
+  color: #f5f7fa;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.row input {
+  flex: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin-bottom: 14px;
+}
+
+.grid.two {
+  margin-top: 4px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid #262d37;
+  border-radius: 8px;
+  background: #131820;
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid #2f3743;
+  border-radius: 8px;
+  background: #202730;
+  color: #eef4f8;
+  cursor: pointer;
+}
+
+button.primary {
+  border-color: #1b7a63;
+  background: #178464;
+}
+
+button.ghost {
+  background: transparent;
+}
+
+.status {
+  margin-top: 14px;
+  color: #8dd8b8;
+}
+
+.status.error {
+  color: #ff8b8b;
+}
+
+.log {
+  min-height: 180px;
+  margin: 12px 0 0;
+  padding: 12px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #0d1015;
+  color: #b8c4cf;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

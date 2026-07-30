@@ -1,0 +1,12 @@
+{
+  "name": "resource-profiler",
+  "version": "0.1.0",
+  "description": "Read-only runtime asset snapshot and refCount profiler for Cocos Creator web preview/builds.",
+  "author": "Codex",
+  "main": "main.js",
+  "main-menu": {
+    "i18n:MAIN_MENU.package.title/Resource Profiler": {
+      "message": "resource-profiler:open"
+    }
+  }
+}

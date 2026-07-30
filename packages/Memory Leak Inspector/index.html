@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: file: http: https:; frame-src file: http: https:;">
+  <title>Memory Leak Inspector</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Memory Leak Inspector</h1>
+      <p>Manual runtime snapshot · Creator 2.4 Web preview</p>
+    </div>
+    <div id="status" class="status">Open a running Web preview.</div>
+  </header>
+
+  <section class="toolbar">
+    <input id="urlInput" type="text" value="http://localhost:7456/" spellcheck="false">
+    <button id="openBtn" class="primary">Open</button>
+    <button id="snapshotABtn" disabled>Snapshot A</button>
+    <button id="snapshotBBtn" disabled>Snapshot B</button>
+  </section>
+
+  <main>
+    <section class="overview">
+      <div class="cards">
+        <article><span>JS Heap</span><strong id="heap">-</strong></article>
+        <article><span>Cached Assets</span><strong id="assets">-</strong></article>
+        <article><span>ref &gt; 0</span><strong id="refPositive">-</strong></article>
+        <article><span>ref = 0</span><strong id="refZero">-</strong></article>
+        <article><span>Scene Nodes</span><strong id="nodes">-</strong></article>
+        <article><span>Components</span><strong id="components">-</strong></article>
+      </div>
+      <div class="note" id="note">Capture A, operate the game, then capture B to compare.</div>
+      <section id="diffPanel" class="diff-panel"></section>
+      <section class="logs">
+        <div class="logs-head">
+          <span>Logs</span>
+          <div>
+            <button id="copyLogsBtn">Copy</button>
+            <button id="clearLogsBtn">Clear</button>
+          </div>
+        </div>
+        <pre id="logOutput"></pre>
+      </section>
+    </section>
+
+    <section class="runtime">
+      <div class="runtime-title">Game Runtime</div>
+      <iframe id="gameView" allow="autoplay; fullscreen"></iframe>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

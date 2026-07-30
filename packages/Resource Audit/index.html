@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resource Audit</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>资源审计</h1>
+        <p>只读检查疑似未引用资源、超大文件与完全重复文件。</p>
+      </div>
+      <div id="status" class="status">准备扫描</div>
+    </header>
+
+    <section class="toolbar" aria-label="扫描设置">
+      <button id="scanBtn" class="primary">重新扫描</button>
+      <label>大文件阈值 <input id="thresholdInput" type="number" min="0" step="0.5" value="1"> MB</label>
+      <input id="searchInput" type="search" placeholder="搜索文件名或路径" spellcheck="false">
+    </section>
+
+    <nav class="tabs" aria-label="审计结果">
+      <button class="tab" data-view="unused">空闲资源 <span id="unusedCount">0</span></button>
+      <button class="tab active" data-view="large">超大文件 <span id="largeCount">0</span></button>
+      <button class="tab" data-view="duplicate">重复文件 <span id="duplicateCount">0</span></button>
+    </nav>
+
+    <section class="notice" id="notice"></section>
+    <section class="table-wrap">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody">
+          <tr><td class="empty">正在准备扫描…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

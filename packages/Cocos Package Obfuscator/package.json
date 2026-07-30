@@ -1,0 +1,15 @@
+{
+  "name": "cocos_package_obfuscator",
+  "version": "0.1.0",
+  "description": "Obfuscate Cocos Creator package JavaScript files with safe defaults.",
+  "author": "Codex",
+  "main": "main.js",
+  "main-menu": {
+    "i18n:MAIN_MENU.package.title/Cocos Package Obfuscator": {
+      "message": "cocos_package_obfuscator:open"
+    }
+  },
+  "dependencies": {
+    "javascript-obfuscator": "^4.1.1"
+  }
+}

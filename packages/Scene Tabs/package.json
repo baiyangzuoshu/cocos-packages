@@ -1,0 +1,12 @@
+{
+  "name": "scene-tabs",
+  "version": "0.1.0",
+  "description": "Inline scene and prefab tabs for Cocos Creator 2.4.",
+  "author": "mergeClient",
+  "main": "main.js",
+  "main-menu": {
+    "i18n:MAIN_MENU.package.title/Scene Tabs": {
+      "message": "scene-tabs:open"
+    }
+  }
+}

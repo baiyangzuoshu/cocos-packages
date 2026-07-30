@@ -1,0 +1,12 @@
+{
+  "name": "resource-audit",
+  "version": "0.1.0",
+  "description": "Read-only Cocos Creator project resource audit.",
+  "author": "Codex",
+  "main": "main.js",
+  "main-menu": {
+    "i18n:MAIN_MENU.package.title/Resource Audit": {
+      "message": "resource-audit:open"
+    }
+  }
+}

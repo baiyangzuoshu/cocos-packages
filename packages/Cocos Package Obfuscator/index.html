@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocos Package Obfuscator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <div class="hero-top">
+        <h1 id="title">Cocos Package Obfuscator</h1>
+        <button id="languageToggleBtn" type="button" class="ghost"></button>
+      </div>
+      <p id="subtitle">Obfuscate a Cocos Creator package with safe defaults. This copies the package tree and only obfuscates `.js` files.</p>
+    </div>
+
+    <div class="panel">
+      <label class="field">
+        <span id="sourceDirLabel">Source directory</span>
+        <div class="row">
+          <input id="sourceDir" type="text" placeholder="packages/Cocos Realtime Tree" />
+          <button id="pickSourceBtn" type="button">Browse</button>
+        </div>
+      </label>
+
+      <label class="field">
+        <span id="outputDirLabel">Output directory</span>
+        <div class="row">
+          <input id="outputDir" type="text" placeholder="Leave blank to use _obfuscated sibling" />
+          <button id="pickOutputBtn" type="button">Browse</button>
+        </div>
+      </label>
+    </div>
+
+    <div class="panel">
+      <div class="grid">
+        <label class="check">
+          <input id="stringArray" type="checkbox" checked />
+          <span id="stringArrayLabel">Enable string array</span>
+        </label>
+
+        <label class="check">
+          <input id="controlFlowFlattening" type="checkbox" />
+          <span id="controlFlowFlatteningLabel">Control flow flattening</span>
+        </label>
+
+        <label class="check">
+          <input id="selfDefending" type="checkbox" />
+          <span id="selfDefendingLabel">Self defending</span>
+        </label>
+
+        <label class="check">
+          <input id="disableConsoleOutput" type="checkbox" />
+          <span id="disableConsoleOutputLabel">Disable console output</span>
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span id="stringArrayThresholdLabel">String array threshold (0-1)</span>
+          <input id="stringArrayThreshold" type="number" min="0" max="1" step="0.05" value="0.75" />
+        </label>
+
+        <label class="field">
+          <span id="controlFlowFlatteningThresholdLabel">Flow flattening threshold (0-1)</span>
+          <input id="controlFlowFlatteningThreshold" type="number" min="0" max="1" step="0.05" value="0.2" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span id="reservedNamesLabel">Reserved names (comma or newline separated regex patterns)</span>
+        <textarea id="reservedNames" rows="5" placeholder="^messages$&#10;^Editor$&#10;^cc$"></textarea>
+      </label>
+    </div>
+
+    <div class="panel">
+      <div class="actions">
+        <button id="presetSafeBtn" type="button">Safe preset</button>
+        <button id="runBtn" type="button" class="primary">Obfuscate</button>
+      </div>
+      <div id="status" class="status">Ready.</div>
+      <pre id="log" class="log"></pre>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

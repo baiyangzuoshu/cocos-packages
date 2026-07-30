@@ -1,0 +1,12 @@
+{
+  "name": "memory-leak-inspector",
+  "version": "0.2.1",
+  "description": "Manual runtime memory snapshots for Cocos Creator 2.4 Web previews.",
+  "author": "Codex",
+  "main": "main.js",
+  "main-menu": {
+    "i18n:MAIN_MENU.package.title/Memory Leak Inspector": {
+      "message": "memory-leak-inspector:open"
+    }
+  }
+}
